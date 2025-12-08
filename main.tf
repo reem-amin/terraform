@@ -14,28 +14,24 @@ provider "proxmox" {
   pm_tls_insecure = true
 }
 
+<<<<<<< HEAD
 resource "proxmox_vm_qemu" "vm" {
   count       = var.vm_count
   name        = "${var.vm_name}-${count.index + 1}"
   target_node = "s1vpsie01"
+=======
+module "my_vms" {
+  source = "./modules/proxmox_vm_module"
+>>>>>>> 1ac19f1 (update)
 
-  clone      = "Ubuntu-24"
-  full_clone = true
-
-  cores   = 2
-  memory  = 2048
-  scsihw  = "virtio-scsi-pci"
-  bootdisk = "scsi0"
-
-  disk {
-    size    = "10G"
-    type    = "scsi"
-    storage = "local"
-  }
-
-  network {
-    model  = "virtio"
-    bridge = "vmbr0"
-  }
+  vm_name        = "myvm"
+  vm_count       = 3
+  target_node    = "s1vpsie01"
+  clone_template = "Ubuntu-24"
+  cores          = 2
+  memory         = 2048
+  disk_size      = "10G"
+  disk_storage   = "local"
+  network_bridge = "vmbr0"
 }
 
