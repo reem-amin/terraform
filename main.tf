@@ -15,7 +15,8 @@ provider "proxmox" {
 }
 
 resource "proxmox_vm_qemu" "vm" {
-  name        = var.vm_name
+  count       = var.vm_count
+  name        = "${var.vm_name}-${count.index + 1}"
   target_node = "s1vpsie01"
 
   clone      = "Ubuntu-24"
